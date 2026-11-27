@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('content')
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>Tasks for Today</h1><p class="lead">View active tasks and track completion.</p></div>@auth<a class="button" href="{{ route('tasks.create') }}">+ Create Task</a>@endauth</div>
+<div class="table-wrap"><table><thead><tr><th>Title</th><th>Due Date</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody>@forelse($tasks as $task)<tr><td>{{ $task->title }}</td><td>{{ optional($task->due_date)->format('M d, Y') ?? 'No date' }}</td><td>{{ ucfirst($task->priority) }}</td><td><span class="tag">{{ str_replace('_',' ', ucfirst($task->status)) }}</span></td><td><a href="{{ route('tasks.show',$task) }}">View</a>@auth · <a href="{{ route('tasks.edit',$task) }}">Edit</a> · <form method="POST" action="{{ route('tasks.destroy',$task) }}" style="display:inline">@csrf @method('DELETE')<button>Archive</button></form>@endauth</td></tr>@empty<tr><td colspan="5">No active tasks found.</td></tr>@endforelse</tbody></table></div>
+@endsection
